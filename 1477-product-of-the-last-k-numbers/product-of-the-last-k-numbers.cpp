@@ -1,22 +1,32 @@
 class ProductOfNumbers {
 public:
     vector<int>v;
+    int curr;
+    int last;
     ProductOfNumbers() {
-        
+        curr=0;
+        last=-1;
     }
     
     void add(int num) {
-        v.push_back(num);
+        if(num==0){
+            v.push_back(num);
+            curr=0;
+            last=v.size()-1;
+           
+        }
+        else{
+            if(curr==0) curr=num;
+            else curr*=num;
+            v.push_back(curr);
+        }
     }
     
     int getProduct(int k) {
-        int currsum=1;
         int l=v.size()-k;
-        int x=max(0,l);
-        for(int i=v.size()-1;i>=x;i--){
-            currsum*=v[i];
-        }
-        return currsum;
+        if(last>=l) return 0;
+        if(l==0 || l-1==last) return v.back();
+        return v[v.size()-1]/v[l-1];
     }
 };
 
